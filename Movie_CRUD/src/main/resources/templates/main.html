@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Collection</title>
+  <style>
+   
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2a1a1f, #3b1f2b, #4a1f1f);
+      color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      letter-spacing: 0.3px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+
+    h1 {
+      text-align: center;
+      color: #f5b5c5; /* soft pink */
+      font-size: 2.8em;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 60px;
+      text-shadow: 0 0 12px rgba(245, 181, 197, 0.3);
+      animation: fadeInDown 1.2s ease;
+    }
+
+   
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 30px;
+      animation: fadeInUp 1.4s ease;
+    }
+
+    
+    .movie-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 192, 203, 0.15);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(255, 182, 193, 0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(255, 182, 193, 0.2);
+      border-color: rgba(255, 192, 203, 0.4);
+    }
+
+    .movie-image {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .movie-content {
+      padding: 20px;
+    }
+
+    .movie-title {
+      font-size: 1.6em;
+      font-weight: 600;
+      color: #ff8fa3; /* pastel pink-red */
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(255, 143, 163, 0.3);
+    }
+
+    .movie-info {
+      font-size: 0.95em;
+      color: #f1e4e8;
+      margin-bottom: 6px;
+    }
+
+    .movie-info strong {
+      color: #f5b5c5; /* soft pink */
+    }
+
+    .rating {
+      margin-top: 12px;
+      font-weight: 600;
+      color: #ffb3b3; /* soft warm pink */
+      font-size: 1.05em;
+      text-shadow: 0 0 6px rgba(255, 179, 179, 0.3);
+    }
+
+   
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95em;
+    }
+
+    .btn-edit {
+      background-color: #ff8fa3; /* pastel red-pink */
+      color: #2a1a1f;
+    }
+
+    .btn-edit:hover {
+      background-color: #ff758f;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(255, 117, 143, 0.4);
+    }
+
+    .btn-delete {
+      background-color: #e85a70; /* soft red */
+      color: #fff;
+    }
+
+    .btn-delete:hover {
+      background-color: #d94a60;
+      box-shadow: 0 0 10px rgba(232, 90, 112, 0.3);
+    }
+
+    .btn-add {
+      display: block;
+      margin: 60px auto 0;
+      background-color: #f5b5c5; /* blush pink */
+      color: #2a1a1f;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-size: 1.05em;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.4s ease;
+    }
+
+    .btn-add:hover {
+      background-color: #ff8fa3;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(255, 143, 163, 0.4);
+      transform: translateY(-3px);
+    }
+
+   
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2em;
+      }
+
+      .movie-image {
+        height: 240px;
+      }
+
+      .movie-title {
+        font-size: 1.25em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🍷 Movie Collection</h1>
+
+    <div class="movies-grid" th:if="${movies}">
+      <div class="movie-card" th:each="movie : ${movies}">
+        <img class="movie-image" th:src="${movie.imageLink}" alt="Movie Poster">
+        <div class="movie-content">
+          <div class="movie-title" th:text="${movie.name}"></div>
+          <div class="movie-info">
+            <strong>Genre:</strong> <span th:text="${movie.genre}"></span>
+          </div>
+          <div class="movie-info">
+            <strong>Actor:</strong> <span th:text="${movie.actor}"></span>
+          </div>
+          <div class="rating">⭐ <span th:text="${movie.rating}"></span></div>
+          <div class="actions" style="margin-top: 15px;">
+            <a class="btn btn-edit" th:href="@{'/Edit/' + ${movie.id}}">✏ Edit</a>
+            <a class="btn btn-delete" th:href="@{'/delete/' + ${movie.id}}">🗑 Delete</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="add-movie-container">
+      <a href="/add" class="btn btn-add">➕ Add New Movie</a>
+    </div>
+  </div>
+
+  <script th:if="${message}">
+    alert("[[${message}]]");
+  </script>
+</body>
+</html>

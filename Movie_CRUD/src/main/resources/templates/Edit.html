@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Movie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe6eb, #f7cad0, #f3a8b8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .form-container {
+      background: rgba(40, 0, 10, 0.9);
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(255, 100, 130, 0.4);
+      width: 100%;
+      max-width: 450px;
+      border: 1px solid rgba(255, 180, 190, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .form-container:hover {
+      box-shadow: 0 15px 35px rgba(255, 120, 140, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #ff5c8d;
+      font-size: 2em;
+      font-weight: 700;
+      border-bottom: 2px solid #ff7fa2;
+      padding-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #ffe6eb;
+      font-size: 0.95em;
+    }
+
+    input[type="text"], input[type="hidden"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #555;
+      border-radius: 8px;
+      font-size: 1em;
+      background-color: #2a0d13;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #ff7fa2;
+      box-shadow: 0 0 10px rgba(255, 140, 170, 0.6);
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #aaa;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #ff4e78, #ff759e);
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1em;
+      font-weight: 700;
+      width: 48%;
+      transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #ff7fa2, #ff4e78);
+      transform: translateY(-2px);
+    }
+
+    .btn-back {
+      background: linear-gradient(135deg, #c94f7c, #9c2f5b);
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      font-size: 1.1em;
+      font-weight: 700;
+      width: 48%;
+      transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+      background: linear-gradient(135deg, #ff4e78, #b52c60);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 25px 15px;
+        max-width: 90%;
+      }
+
+      .form-container h2 {
+        font-size: 1.5em;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .btn-submit, .btn-back {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Edit Movie</h2>
+    <form action="/Edit" method="post">
+      <input type="hidden" name="id" th:value="${movie.id}">
+      <div class="form-group">
+        <label for="name">Movie Name</label>
+        <input type="text" id="name" name="name" th:value="${movie.name}" placeholder="Enter movie name" required>
+      </div>
+      <div class="form-group">
+        <label for="imageLink">Image Link</label>
+        <input type="text" id="imageLink" name="imageLink" th:value="${movie.imageLink}" placeholder="Enter image URL" required>
+      </div>
+      <div class="form-group">
+        <label for="genre">Genre</label>
+        <input type="text" id="genre" name="genre" th:value="${movie.genre}" placeholder="e.g., Action, Drama, Comedy" required>
+      </div>
+      <div class="form-group">
+        <label for="actor">Lead Actor</label>
+        <input type="text" id="actor" name="actor" th:value="${movie.actor}" placeholder="Enter actor name" required>
+      </div>
+      <div class="form-group">
+        <label for="rating">Rating</label>
+        <input type="text" id="rating" name="rating" th:value="${movie.rating}" placeholder="e.g., 8.5" required>
+      </div>
+      <div class="button-group">
+        <button type="submit" class="btn-submit">Update Movie</button>
+        <a href="/" class="btn-back">Back</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

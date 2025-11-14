@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Movie</title>
+<style>
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #2a1a1f, #4a1f2b, #5b2a2a);
+    margin: 0;
+    padding: 0;
+    color: #f2f2f2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+ 
+  .form-container {
+    width: 420px;
+    padding: 35px 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 192, 203, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(255, 182, 193, 0.1);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 1.2s ease;
+  }
+
+  .form-container h2 {
+    text-align: center;
+    color: #f5b5c5;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    text-shadow: 0 0 10px rgba(245, 181, 197, 0.3);
+  }
+
+ 
+  label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #f8d7da;
+    letter-spacing: 0.4px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(255, 192, 203, 0.3);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 1em;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+  input[type="text"]:focus {
+    border-color: #ff8fa3;
+    box-shadow: 0 0 8px rgba(255, 143, 163, 0.3);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+
+  .button-group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+  }
+
+  .btn {
+    width: 48%;
+    padding: 10px 0;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1em;
+    transition: all 0.3s ease;
+  }
+
+  .btn-submit {
+    background-color: #ff8fa3;
+    color: #2a1a1f;
+  }
+
+  .btn-submit:hover {
+    background-color: #ff758f;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(255, 117, 143, 0.4);
+  }
+
+  .btn-back {
+    background-color: #f5b5c5;
+    color: #2a1a1f;
+  }
+
+  .btn-back:hover {
+    background-color: #e09aa9;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(245, 181, 197, 0.4);
+  }
+
+ 
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==========================
+     Responsive Design
+  =========================== */
+  @media (max-width: 480px) {
+    .form-container {
+      width: 85%;
+      padding: 25px 20px;
+    }
+
+    .btn {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .button-group {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>🎬 Add New Movie</h2>
+    <form action="/add" method="post">
+      <label for="image">Image Link:</label>
+      <input type="text" id="image" name="image_link" required>
+
+      <label for="genre">Genre:</label>
+      <input type="text" id="genre" name="genre" required>
+
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="rating">Rating:</label>
+      <input type="text" id="rating" name="rating" required>
+
+      <label for="actor">Actor:</label>
+      <input type="text" id="actor" name="actor" required>
+
+      <div class="button-group">
+        <button type="submit" class="btn btn-submit">➕ Add Movie</button>
+        <a href="/" style="text-decoration: none;">
+          <button type="button" class="btn btn-back">⬅ Back</button>
+        </a>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>
