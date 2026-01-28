@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Get Code') {
+            steps {
+                git 'https://github.com/your-repo/spring-app.git'
+            }
+        }
+
+        stage('Build App') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Run App') {
+            steps {
+                sh '''
+                ssh ec2-user@app-ip '
+                    pkill -f jar || true
+                    nohup java -jar spring-app/target/*.jar &
+                '
+                '''
+            }
+        }
+    }
+}
